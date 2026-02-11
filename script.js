@@ -38,5 +38,14 @@ noBtn.addEventListener("mouseover", () => {
 yesBtn.addEventListener("click", () => {
   mainContent.style.display = "none";
   lovePage.classList.remove("hidden");
-  bgMusic.play();
+
+  bgMusic.volume = 1.0;
+  bgMusic.currentTime = 0;
+
+  bgMusic.play().then(() => {
+    console.log("Music playing ❤️");
+  }).catch(error => {
+    console.log("Autoplay prevented:", error);
+  });
 });
+
